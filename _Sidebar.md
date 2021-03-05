@@ -1,3 +1,5 @@
 Sidey Bar  
 Not for drinks  
-but formattable...?
+but formattable...?  
+and EVERYWHERE!  
+### alrighty!
