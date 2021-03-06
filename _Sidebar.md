@@ -1,5 +1,3 @@
-Sidey Bar  
-Not for drinks  
-but formattable...?  
-and EVERYWHERE!  
-### alrighty!
+### Encounters
+encounterDef
+encounterWordLists
