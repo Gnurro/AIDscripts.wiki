@@ -3,11 +3,11 @@ A framework to set up game-y things in AID scenarios without the hassle of havin
 Feel free to fork and improve! I'll also try to keep an eye on the Issues tracker.
 
 ## Core Functionality
-There can only be one 'current encounter' at a time, and as long as it is defined in state - iE (state.currentEncounter) == true/non-null/!'undefined' - other encounters can not start. Chaining allows to specify follow-up encounters, and branches allow conditional chaining or ending of the current encounter while it is active. 
+There can only be one current encounter at a time, and as long as it is defined in state - iE (state.currentEncounter) == true/non-null/!'undefined' - other encounters are not considered. Chaining allows to specify follow-up encounters, and branches allow conditional chaining or ending of the current encounter while it is active. 
 
 ## Encounter Definitions
 An encounter definition, or encounterDef for short, is a JSON object that defines the behaviour of an encounter. The encounterDB object contains the encounterDefs.  
-Encounter definitions can be added using Wolrd Info entries: The keys of such an entry must contain '!encounterDef', and the entry text must be a correct JSON object containing encounterDef keys.
+Encounter definitions can be added using World Info entries: The keys of such an entry must contain '!encounterDef', and the entry text must be a correct JSON object containing encounterDef keys.
 
 ### Currently available encounterDef keys:
 #### encounterID
@@ -29,14 +29,14 @@ If set to *true*, stops the encounter from being considered on output actions. T
 This is a list of words to check (text) for. If any of them are found in (text), the encounter will be set as current encounter *if chance allows*. List items are turned into regular expressions to check, and thus can utilize full JS regEx syntax. Note: Some regEx special characters, like \b, might need to be double-escaped, like so: \\\\b
 #### chance
 **Format:** chance:INTEGER; INTEGER = 0-100  
-Percentage chance of this encounter starting. Will be checked either if encounter has no triggers, or if triggers have been found in (text). Set chance:100 to make triggers always work. If chance is not set at all (by omitting it from the encounterDef), the encounter simply can not start on its own and needs to be chained.
+Percentage chance of this encounter being set current. Will be checked either if encounter has no triggers, or if triggers have been found in (text). Set chance:100 to make triggers always work. If chance is not set at all (by omitting it from the encounterDef), the encounter simply can not become current on its own and needs to be chained.
 #### activationDelay
 **Format:** activationDelay:INTEGER  
-Once the encounter is set as current encounter, it will take this number of actions before it is activated.  
+Once the encounter is set as current encounter, it will take this number of actions before it is activated. That means none of its effects will occur before activationDelay is over. 
 #### Encounter Effects:
 #### textNotes
 **Format:** textNotes:ARRAY; ARRAY = \[STRING, STRING, ...\] OR ARRAY = \[\[STRING, INT\], \[STRING, INT\], ...\], INT = 0-100  
-A list of phrases or words. One phrase will be randomly chosen, if there are multiple. The chosen phrase will be added to the end of (text) once when the encounter activates. Phrases can contain {placeholders}, which will be filled with a random word/phrase from the encounterWordLists object (see below for {placeholder}/random word list info). For weighted lists, a function basically rolls a d100 and picks the first list item that fits. See shared.js, example encounterDef 'dance' for usage.
+A list of phrases or words. One phrase will be randomly chosen, if there are multiple. The chosen phrase will be added to the end of (text) once when the encounter activates. Phrases can contain {placeholders}, which will be filled with a random word/phrase from the [encounterWordLists] object (see below for {placeholder}/random word list info). For weighted lists, a function basically rolls a d100 and picks the first list item that fits. See shared.js, example encounterDef 'dance' for usage.
 #### contextNotes
 **Format:** contextNotes:ARRAY; ARRAY = \[STRING, STRING, ...\] OR ARRAY = \[\[STRING, INT\], \[STRING, INT\], ...\], INT = 0-100  
 A list of phrases or words. One phrase will be randomly chosen, if there are multiple. The chosen phrase will be shown to the AI right below AN as long as the encounter is active. List can be weighted. ~~Phrases can contain {placeholders}, which will be filled with a random word/phrase from the encounterWordLists object (see below for {placeholder}/{\*placeholder} info).~~
@@ -48,12 +48,12 @@ Will be shown above the buttons/input field as long as encounter is active.
 World Event style memory insert. key:value explanation TBD; see shared.js for example for now.
 #### addWI
 **Format:** addWI:ARRAY; ARRAY = \[{a valid WI JSON}, {a valid WI JSON}, ...\]  
-A list of WI entries to add. *All* entries in the list will be *added to WI* when the encounter activates.
+A list of WI entries to add. *All* entries in the list will be *added to WI* when the encounter activates. Note: Best combined with recurrenceLimit:1 to prevent WI overload.
 #### Ending Encounters:
 #### endTriggers
 **Format:** endTriggers:ARRAY; ARRAY = \[STRING, STRING, ...\]  
 This is a list of words to check (text) for. If any of the words are found in (text), the encounter will end. List items are turned into regular expressions to check, and thus can utilize full JS regEx syntax. Note: Some regEx special characters, like \\b, might need to be double-escaped, like so: \\\\b  
-Note: Encounters can also be ended by branches, see below.
+Note: Encounters can also be ended by [branches], see below.
 #### duration
 **Format:** duration:INTEGER  
 How many actions the encounter remains active. If duration is 0, the encounter will immediately end - this can be used to immediately make chained encounters current. ~~If duration is 1, the encounter will also end in the action it was activated, but chained encounters will not activate yet. (Not tested, but intended.)~~ If the encounter has *no duration* (by omitting it from the encounterDef), *it is endless* and needs to be ended by other means, like endTriggers.
@@ -63,8 +63,8 @@ A list of follow-up encounters. IDs in the list must match a defined encounterDe
 #### Branching:
 #### branches
 **Format:** branches:ARRAY; ARRAY = \[{a branchDef}, {a branchDef}, ...\]  
-Allows dynamic stuff while the encounter is current.
-#### branchDef (Note: This isn't a key; just for this explanation)
+Allows dynamic stuff while the encounter is active.
+#### branchDef (Note: This isn't a key; just used for this explanation)
 **Format:** OBJECT; OBJECT = {branchID:STRING, branchTriggers:ARRAY, branchChance:INTEGER, branchTextNotes:ARRAY, branchTextNotesWeighted:ARRAY, branchChained:ARRAY}  
 #### branchDef key:values:
 #### branchID
@@ -78,10 +78,10 @@ Works the same as encounter triggers.
 **This chance is neccessary and can not be omitted!** Works the same as encounter chance.
 #### branchTextNotes
 **Format:** branchTextNotes:ARRAY  
-Will be immediately inserted if this branch is activated! Otherwise works the same as encounter textNotes.
+Will be immediately inserted when this branch is activated. Otherwise works the same as encounter textNotes.
 #### branchChained
 **Format:** branchChained:ARRAY  
-This will immediately set the chosen encounter as current encounter! Otherwise works the same as encounter chained.  
+This will immediately end the current encounter and set the chosen encounter as new current encounter. Otherwise works the same as encounter chained.  
 Note: If the list is *empty*, this will *immediately end* the current encounter and *clear current encounter*!  
 Note: If this is omitted, this branch will add its effects (textNotes, for now) and then the remaining branches will be checked.
 #### Limiting Encounters:
@@ -102,4 +102,4 @@ Keys in encounterWordLists must match the {placeholder} used like so:
 'red flowers are my favorite', 'blue flowers are my favorite', 'green flowers are my favorite', 'chartreuse flowers are my favorite'  
 {placeholders} can be used in any of the textNotes strings (for now, probably going to add the functionality to all string things). Any number of {placeholders} should work, with any number of different lists in encounterWordLists.
 #### {\*placeholders}
-{\*placeholders} come with repetition prevention: Inserted words/phrases will not be repeated, unless there are not enough alternatives to fill the {\*placeholders} in the corresponding word list.
+{\*placeholders} come with repetition prevention: Inserted words/phrases will not be repeated, unless there are not enough alternatives to fill the {\*placeholders} in the corresponding word list. If there are no more alternatives left, it starts again, to prevent insertions of 'undefined'.
