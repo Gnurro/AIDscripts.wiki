@@ -14,7 +14,7 @@ Encounter definitions can be added using World Info entries: The keys of such an
 **Format:** encounterID:STRING  
 **This key *must* have a string value, otherwise things *will* break! This is the only hardcoded, absolutely neccessary key:value for encounterDefs.**  
 This is used to keep track of the current encounter and for recurrence, cooldowns, chaining and branching.
-#### Starting Encounters:
+#### Making Encounters current:
 #### globalActionDelay
 **Format:** globalActionDelay:INTEGER  
 This keeps the encounter from being considered before the adventure has at least a specified total number of actions. globalActionDelay:1 prevents the encounter from starting on the intro prompt.
