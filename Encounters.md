@@ -14,7 +14,7 @@ Encounter definitions can be added using World Info entries: The keys of such an
 **Format:** encounterID:STRING  
 **This key *must* have a string value, otherwise things *will* break! This is the only hardcoded, absolutely neccessary key:value for encounterDefs.**  
 This is used to keep track of the current encounter and for recurrence, cooldowns, chaining and branching.
-#### Making Encounters current:
+#### **Making Encounters current:**
 #### globalActionDelay
 **Format:** globalActionDelay:INTEGER  
 This keeps the encounter from being considered before the adventure has at least a specified total number of actions. globalActionDelay:1 prevents the encounter from starting on the intro prompt.
@@ -34,7 +34,7 @@ Percentage chance of this encounter being set current. Will be checked either if
 **Format:** activationDelay:INTEGER or activationDelay:[INTEGER,INTEGER] 
 Once the encounter is set as current encounter, it will take this number of actions before it is activated. That means none of its effects will occur before activationDelay is over.  
 Accepts random range: Use [min,max] to set this value to a random integer between min and max (inclusive) before encounter activaton.
-#### Encounter Effects:
+#### **Encounter Effects:**
 #### textNotes
 **Format:** textNotes:ARRAY; ARRAY = \[STRING, STRING, ...\] OR ARRAY = \[\[STRING, INT\], \[STRING, INT\], ...\], INT = 0-100  
 A list of phrases or words. One phrase will be randomly chosen, if there are multiple. The chosen phrase will be added to the end of (text) once when the encounter activates. Phrases can contain {placeholders}, which will be filled with a random word/phrase from the [encounterWordLists] object (see below for {placeholder}/random word list info). For weighted lists, a function basically rolls a d100 and picks the first list item that fits. See shared.js, example encounterDef 'dance' for usage.
@@ -50,7 +50,12 @@ World Event style memory insert. key:value explanation TBD; see shared.js for ex
 #### addWI
 **Format:** addWI:ARRAY; ARRAY = \[{a valid WI JSON}, {a valid WI JSON}, ...\]  
 A list of WI entries to add. *All* entries in the list will be *added to WI* when the encounter activates. Note: Best combined with recurrenceLimit:1 to prevent WI overload.
-#### Ending Encounters:
+#### displayStatNotes
+**Format:** displayStatNotes:ARRAY; ARRAY = \[[key, value, color], [key, value], ...\] or ARRAY = \[[[key, value, color], INT], [[key, value, color], INT], ...\]  
+A list of notes to put into the displayStats field in the top right corner. One is randomly chosen to either get added or updated. Allows weighted list. value and color allow {placeholders}.  
+Note: Add \\n to the *end* of your displayStatNote values to have them nicely put on individual lines!  
+Note: The : insert after the key can't be prevented currently.
+#### **Ending Encounters:**
 #### endTriggers
 **Format:** endTriggers:ARRAY; ARRAY = \[STRING, STRING, ...\]  
 This is a list of words to check (text) for. If any of the words are found in (text), the encounter will end. List items are turned into regular expressions to check, and thus can utilize full JS regEx syntax. Note: Some regEx special characters, like \\b, might need to be double-escaped, like so: \\\\b  
