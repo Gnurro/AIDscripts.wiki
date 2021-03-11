@@ -3,6 +3,7 @@ I'll add things that come up in user testing here, as I try to explain them.
 ## 'World Event' emulation
 (Copied from Discord)  
 To get full-on world event like behavior, you'd do:  
+
     rebellion: {
         encounterID: 'rebellion',
         chance: 5,
