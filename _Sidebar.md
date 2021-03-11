@@ -6,3 +6,4 @@
 [Branching](https://github.com/Gnurro/AIDscripts/wiki/Encounters#branching)  
 [Limiting encounters](https://github.com/Gnurro/AIDscripts/wiki/Encounters#limiting-encounters)  
 ### [encounterWordLists](https://github.com/Gnurro/AIDscripts/wiki/Encounters#encounterwordlists)
+### [Examples & Explanations](https://github.com/Gnurro/AIDscripts/wiki/Encounters-Examples-&-Explanations)
