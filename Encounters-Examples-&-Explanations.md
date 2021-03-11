@@ -2,32 +2,33 @@ I'll add things that come up in user testing here, as I try to explain them.
 
 ## 'World Event' emulation
 (Copied from Discord)  
-To get full-on world event like behavior, you'd do  
-`rebellion: {
-    encounterID: 'rebellion',
-    chance: 5,
-    chained:['whiterunRebellion','riftenRebellion',],
-    duration: 0,
-    cooldown: 40,
-  },
-  whiterunRebellion: {
-    encounterID: 'whiterunRebellion',
-    memoryAdd: {
-      memoryText: 'You hear rumors of a rebellion in Whiterun. The citizens of the city are not in agreement with Jarl Yolanda's debauchery and parties. She seems to be partying all the time at the expense of the people's taxes!',
-      memoryLocation: "top",
-      memoryLingerDuration: 20
-    },
-    duration: 0,
-  },
-  riftenRebellion: {
-    encounterID: 'riftenRebellion',
-    memoryAdd: {
-      memoryText: 'You hear rumors of a rebellion in Riften. The citizens are revolting against Jarl Erikur for his negligence towards people's safaty! The Thieves Guild is growing, and people are getting mugged and robbed all the time, and the guards do nothing!',
-      memoryLocation: "top",
-      memoryLingerDuration: 20
-    },
-    duration: 0,
-  }`
+To get full-on world event like behavior, you'd do:  
+
+    rebellion: {
+        encounterID: 'rebellion',
+        chance: 5,
+        chained:['whiterunRebellion','riftenRebellion',],
+        duration: 0,
+        cooldown: 40,
+      },
+      whiterunRebellion: {
+        encounterID: 'whiterunRebellion',
+        memoryAdd: {
+          memoryText: 'You hear rumors of a rebellion in Whiterun. The citizens of the city are not in agreement with Jarl Yolanda's debauchery and parties. She seems to be partying all the time at the expense of the people's taxes!',
+          memoryLocation: "top",
+          memoryLingerDuration: 20
+        },
+        duration: 0,
+      },
+      riftenRebellion: {
+        encounterID: 'riftenRebellion',
+        memoryAdd: {
+          memoryText: 'You hear rumors of a rebellion in Riften. The citizens are revolting against Jarl Erikur for his negligence towards people's safaty! The Thieves Guild is growing, and people are getting mugged and robbed all the time, and the guards do nothing!',
+          memoryLocation: "top",
+          memoryLingerDuration: 20
+        },
+        duration: 0,
+      }
 
 ## Weighted Lists
 (Copied from Discord)  
