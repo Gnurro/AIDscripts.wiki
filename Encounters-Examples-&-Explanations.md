@@ -43,7 +43,7 @@ And if you really wanna have the weird 2% chances, you could use a weighted list
 **Note:** That you can chain into `''` is more of a safety measure/byproduct of 'cover all cases'-framework-programming, and while it works, I'd discourage from doing it, as it messes up stuff that is otherwise straight-forward. On the other hand, I don't want to hardcode stuff, to allow people to use it however they want - and if they want to build confusing encounter stuff, I'm not gonna stop them...
 
 ## Chaining into `''`
-The purpose of being able to chain into `''` is to a) make the script robust (if it happens, you don't get an error - it just clears the current encounter instead) and b) so people don't need to make wonky `nothingHappens` encounters or the like.
+The purpose of being able to chain into `''` is to a) make the script robust (if it happens, you don't get an error - it just clears the current encounter instead) and b) so people don't need to make wonky `nothingHappens` encounters or the like.  
 However: Chaining into `''` = ending `currentEncounter`. And if you make a `chained` with only that, you might as well just leave it out, as that has the same effect.
 
 ## Follow-up encounters and 'global consideration'
