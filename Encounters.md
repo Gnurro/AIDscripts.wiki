@@ -13,7 +13,7 @@ Encounter definitions can be added using World Info entries: The keys of such an
 #### encounterID
 **Format:** encounterID:STRING  
 **This key *must* have a string value, otherwise things *will* break! This is the only hardcoded, absolutely neccessary key:value for encounterDefs.**  
-This is used to keep track of the current encounter and for recurrence, cooldowns, chaining and branching.
+This is used to keep track of the current encounter and for occurrence counts, prerequisites, blockers, recurrence, cooldowns, chaining and branching.
 #### **Making Encounters current:**
 #### chance
 **Format:** chance:INTEGER; INTEGER = 0-100  
