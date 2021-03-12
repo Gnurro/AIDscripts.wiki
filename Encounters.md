@@ -15,8 +15,11 @@ Encounter definitions can be added using World Info entries: The keys of such an
 **This key *must* have a string value, otherwise things *will* break! This is the only hardcoded, absolutely neccessary key:value for encounterDefs.**  
 This is used to keep track of the current encounter and for recurrence, cooldowns, chaining and branching.
 #### **Making Encounters current:**
-#### globalActionDelay
-**Format:** globalActionDelay:INTEGER  
+#### chance
+**Format:** chance:INTEGER; INTEGER = 0-100  
+Percentage chance of this encounter being set current. Will be checked either if encounter has no triggers, or if triggers have been found in (text). Set chance:100 to make triggers always work. If chance is not set at all (by omitting it from the encounterDef), the encounter simply can not become current on its own and needs to be chained. **No chance = no chance to happen on its own!**
+#### totalActionDelay **UPDATED**
+**Format:** totalActionDelay:INTEGER  
 This keeps the encounter from being considered before the adventure has at least a specified total number of actions. globalActionDelay:1 prevents the encounter from starting on the intro prompt.
 #### inputLock
 **Format:** inputLock:BOOL  
@@ -27,14 +30,21 @@ If set to *true*, stops the encounter from being considered on output actions. T
 #### triggers
 **Format:** triggers:ARRAY; ARRAY = \[STRING, STRING, ...\]  
 This is a list of words to check (text) for. If any of them are found in (text), the encounter will be set as current encounter *if chance allows*. List items are turned into regular expressions to check, and thus can utilize full JS regEx syntax. Note: Some regEx special characters, like \b, might need to be double-escaped, like so: \\\\b
-#### chance
-**Format:** chance:INTEGER; INTEGER = 0-100  
-Percentage chance of this encounter being set current. Will be checked either if encounter has no triggers, or if triggers have been found in (text). Set chance:100 to make triggers always work. If chance is not set at all (by omitting it from the encounterDef), the encounter simply can not become current on its own and needs to be chained.
+#### prerequisite
+**Format:** prerequisite:ARRAY; ARRAY = [[encounterID, INTEGER],[encounterID, INTEGER], ... ]  
+A list of prerequisite encounters and how often they must have occurred before this encounter can become current. Needs the prerequisite encounters to have `countOccurrence:true`, to work - if this isn't the case, the encounter can never become current. ALL prerequisites must be fulfilled to allow this encounter to become current.
+#### blockers
+**Format:** blockers:ARRAY; ARRAY = [[encounterID, INTEGER],[encounterID, INTEGER], ... ]  
+A list of blocking encounters and how often they must have occurred to block this encounter from becoming current. Needs the blocking encounters to have `countOccurrence:true`, to work - if this isn't the case, the encounter can't be blocked from becoming current. If ANY blocker is found, this encounter is blocked.
 #### activationDelay
 **Format:** activationDelay:INTEGER or activationDelay:[INTEGER,INTEGER] 
 Once the encounter is set as current encounter, it will take this number of actions before it is activated. That means none of its effects will occur before activationDelay is over.  
 Accepts random range: Use [min,max] to set this value to a random integer between min and max (inclusive) before encounter activaton.
 #### **Encounter Effects:**
+#### countOccurrence
+**Format:** countOccurrence:BOOL  
+Determines if the occurrences of this encounter are persistently counted. Required for `prerequisite` and `blockers` detection.  
+**Note:** Count is increased by one *when the encounter **ends***.
 #### textNotes
 **Format:** textNotes:ARRAY; ARRAY = \[STRING, STRING, ...\] OR ARRAY = \[\[STRING, INT\], \[STRING, INT\], ...\], INT = 0-100  
 A list of phrases or words. One phrase will be randomly chosen, if there are multiple. The chosen phrase will be added to the end of (text) once when the encounter activates. Phrases can contain {placeholders}, which will be filled with a random word/phrase from the [encounterWordLists] object (see below for {placeholder}/random word list info). For weighted lists, a function basically rolls a d100 and picks the first list item that fits. See shared.js, example encounterDef 'dance' for usage.
@@ -53,8 +63,7 @@ A list of WI entries to add. *All* entries in the list will be *added to WI* whe
 #### displayStatNotes
 **Format:** displayStatNotes:ARRAY; ARRAY = \[[key, value, color], [key, value], ...\] or ARRAY = \[[[key, value, color], INT], [[key, value, color], INT], ...\]  
 A list of notes to put into the displayStats field in the top right corner. One is randomly chosen to either get added or updated. Allows weighted list. value and color allow {placeholders}.  
-Note: Add \\n to the *end* of your displayStatNote values to have them nicely put on individual lines!  
-Note: The : insert after the key can't be prevented currently.
+**Note:** The : insert after the key can't be prevented currently.
 #### **Ending Encounters:**
 #### endTriggers
 **Format:** endTriggers:ARRAY; ARRAY = \[STRING, STRING, ...\]  
@@ -66,7 +75,7 @@ How many actions the encounter remains active. If duration is 0, the encounter w
 Accepts random range: Use [min,max] to set this value to a random integer between min and max (inclusive) before encounter activaton.
 #### chained
 **Format:** chained:ARRAY; ARRAY = \[encounterID, encounterID, ...\] or ARRAY = \[\[encounterID, INTEGER\], \[encounterID, INTEGER\], ...\], INTEGER 0-100  
-A list of follow-up encounters. IDs in the list must match a defined encounterDef. One follow-up encounter will be randomly chosen and set as the current encounter. Allows weighted list.
+A list of follow-up encounters. IDs in the list must match defined encounterDef. One follow-up encounter will be randomly chosen and set as the current encounter. Allows weighted list.
 #### Branching:
 #### branches
 **Format:** branches:ARRAY; ARRAY = \[{a branchDef}, {a branchDef}, ...\]  
