@@ -37,7 +37,7 @@ A list of prerequisite encounters and how often they must have occurred before t
 **Format:** blockers:ARRAY; ARRAY = [[encounterID, INTEGER],[encounterID, INTEGER], ... ]  
 A list of blocking encounters and how often they must have occurred to block this encounter from becoming current. Needs the blocking encounters to have `countOccurrence:true`, to work - if this isn't the case, the encounter can't be blocked from becoming current. If ANY blocker is found, this encounter is blocked.
 #### activationDelay
-**Format:** activationDelay:INTEGER or activationDelay:[INTEGER,INTEGER] 
+**Format:** activationDelay:INTEGER or activationDelay:[INTEGER,INTEGER]  
 Once the encounter is set as current encounter, it will take this number of actions before it is activated. That means none of its effects will occur before activationDelay is over.  
 Accepts random range: Use [min,max] to set this value to a random integer between min and max (inclusive) before encounter activaton.
 #### **Encounter Effects:**
