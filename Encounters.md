@@ -46,10 +46,10 @@ Accepts random range: Use [min,max] to set this value to a random integer betwee
 A list of phrases or words. One phrase will be randomly chosen, if there are multiple. The chosen phrase will be added to the end of (text) once when the encounter activates. Phrases can contain {placeholders}, which will be filled with a random word/phrase from the [encounterWordLists] object (see below for {placeholder}/random word list info). For weighted lists, a function basically rolls a d100 and picks the first list item that fits. See shared.js, example encounterDef 'dance' for usage.
 #### contextNotes
 **Format:** contextNotes:ARRAY; ARRAY = \[STRING, STRING, ...\] OR ARRAY = \[\[STRING, INT\], \[STRING, INT\], ...\], INT = 0-100  
-A list of phrases or words. One phrase will be randomly chosen, if there are multiple. The chosen phrase will be shown to the AI right below AN as long as the encounter is active. List can be weighted. ~~Phrases can contain {placeholders}, which will be filled with a random word/phrase from the encounterWordLists object (see below for {placeholder}/{\*placeholder} info).~~
+A list of phrases or words. One phrase will be randomly chosen, if there are multiple. The chosen phrase will be shown to the AI right below AN as long as the encounter is active. List can be weighted. Phrases can contain {placeholders}, which will be filled with a random word/phrase from the encounterWordLists object (see below for {placeholder}/{\*placeholder} info).
 #### messageString
 **Format:** messageString:STRING  
-Will be shown above the buttons/input field as long as encounter is active.
+Will be shown above the buttons/input field as long as encounter is active. Allows placeholders.
 #### addWI
 **Format:** addWI:ARRAY; ARRAY = \[{a valid WI JSON}, {a valid WI JSON}, ...\]  
 A list of WI entries to add. *All* entries in the list will be *added to WI* when the encounter activates. Note: Best combined with recurrenceLimit:1 to prevent WI overload.
