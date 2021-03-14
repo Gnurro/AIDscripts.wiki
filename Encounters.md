@@ -41,10 +41,6 @@ A list of blocking encounters and how often they must have occurred to block thi
 Once the encounter is set as current encounter, it will take this number of actions before it is activated. That means none of its effects will occur before activationDelay is over.  
 Accepts random range: Use [min,max] to set this value to a random integer between min and max (inclusive) before encounter activaton.
 #### **Encounter Effects:**
-#### countOccurrence
-**Format:** countOccurrence:BOOL  
-Determines if the occurrences of this encounter are persistently counted. Required for `prerequisite` and `blockers` detection.  
-**Note:** Count is increased by one *when the encounter **ends***.
 #### textNotes
 **Format:** textNotes:ARRAY; ARRAY = \[STRING, STRING, ...\] OR ARRAY = \[\[STRING, INT\], \[STRING, INT\], ...\], INT = 0-100  
 A list of phrases or words. One phrase will be randomly chosen, if there are multiple. The chosen phrase will be added to the end of (text) once when the encounter activates. Phrases can contain {placeholders}, which will be filled with a random word/phrase from the [encounterWordLists] object (see below for {placeholder}/random word list info). For weighted lists, a function basically rolls a d100 and picks the first list item that fits. See shared.js, example encounterDef 'dance' for usage.
@@ -54,9 +50,6 @@ A list of phrases or words. One phrase will be randomly chosen, if there are mul
 #### messageString
 **Format:** messageString:STRING  
 Will be shown above the buttons/input field as long as encounter is active.
-#### memoryAdd
-**Format:** memoryAdd:OBJECT; OBJECT = {memoryText:STRING,memoryLocation:STRING,memoryGreed:BOOL,memoryLingerDuration:INTEGER}  
-World Event style memory insert. key:value explanation TBD; see shared.js for example for now.
 #### addWI
 **Format:** addWI:ARRAY; ARRAY = \[{a valid WI JSON}, {a valid WI JSON}, ...\]  
 A list of WI entries to add. *All* entries in the list will be *added to WI* when the encounter activates. Note: Best combined with recurrenceLimit:1 to prevent WI overload.
@@ -64,6 +57,29 @@ A list of WI entries to add. *All* entries in the list will be *added to WI* whe
 **Format:** displayStatNotes:ARRAY; ARRAY = \[[key, value, color], [key, value], ...\] or ARRAY = \[[[key, value, color], INT], [[key, value, color], INT], ...\]  
 A list of notes to put into the displayStats field in the top right corner. One is randomly chosen to either get added or updated. Allows weighted list. value and color allow {placeholders}.  
 **Note:** The : insert after the key can't be prevented currently.
+#### Encounter End Effects:
+#### countOccurrence
+**Format:** countOccurrence:BOOL  
+Determines if the occurrences of this encounter are persistently counted. Required for `prerequisite` and `blockers` detection.  
+**Note:** Count is increased by one *when the encounter **ends***.
+#### memoryAdd
+**Format:** memoryAdd:OBJECT; OBJECT = {memoryText:STRING,memoryLocation:STRING,memoryLingerDuration:INTEGER,memoryGreed:BOOL}  
+World Event style memory insert. Added to persistent object *when encounter **ends***.  
+**memoryText:STRING** Is the text that will be added to memory.  
+**memoryLocation:STRING** STRING = "top" or "bottom", whether the memoryText is added to the top or the bottom of memory. Defaults to top, like vanilla WEs are assumed to do.  
+**memoryLingerDuration:INTEGER** How many actions the memory will remain in the persistent object.  
+**memoryGreed:BOOL** **DO NOT EVEN ADD THIS IF YOU DON'T WANT TO BREAK THINGS!**  
+#### chained
+**Format:** chained:ARRAY; ARRAY = \[encounterID, encounterID, ...\] or ARRAY = \[\[encounterID, INTEGER\], \[encounterID, INTEGER\], ...\], INTEGER 0-100  
+A list of follow-up encounters. IDs in the list must match defined encounterDef. One follow-up encounter will be randomly chosen and set as the current encounter. Allows weighted list.
+#### cooldown
+**Format:** cooldown:INTEGER or cooldown:[INTEGER,INTEGER]  
+The encounter will not be considered until the specified amount of actions have passed *after it ends*.  
+Accepts random range: Use [min,max] to set this value to a random integer between min and max (inclusive) before encounter activaton.
+#### recurrenceLimit
+**Format:** recurrenceLimit:INTEGER  
+Limits how many times the encounter can be set as current encounter.  
+Note: Gets set when encounter ends.
 #### **Ending Encounters:**
 #### endTriggers
 **Format:** endTriggers:ARRAY; ARRAY = \[STRING, STRING, ...\]  
@@ -73,9 +89,6 @@ Note: Encounters can also be ended by [branches], see below.
 **Format:** duration:INTEGER or duration:[INTEGER,INTEGER]  
 How many actions the encounter remains active. If duration is 0, the encounter will immediately end - this can be used to immediately make chained encounters current. ~~If duration is 1, the encounter will also end in the action it was activated, but chained encounters will not activate yet. (Not tested, but intended.)~~ If the encounter has *no duration* (by omitting it from the encounterDef), *it is endless* and needs to be ended by other means, like endTriggers.  
 Accepts random range: Use [min,max] to set this value to a random integer between min and max (inclusive) before encounter activaton.
-#### chained
-**Format:** chained:ARRAY; ARRAY = \[encounterID, encounterID, ...\] or ARRAY = \[\[encounterID, INTEGER\], \[encounterID, INTEGER\], ...\], INTEGER 0-100  
-A list of follow-up encounters. IDs in the list must match defined encounterDef. One follow-up encounter will be randomly chosen and set as the current encounter. Allows weighted list.
 #### Branching:
 #### branches
 **Format:** branches:ARRAY; ARRAY = \[{a branchDef}, {a branchDef}, ...\]  
@@ -100,15 +113,6 @@ Will be immediately inserted when this branch is activated. Otherwise works the 
 This will immediately end the current encounter and set the chosen encounter as new current encounter. Otherwise works the same as encounter chained.  
 Note: If the list is *empty*, this will *immediately end* the current encounter and *clear current encounter*!  
 Note: If this is omitted, this branch will add its effects (textNotes, for now) and then the remaining branches will be checked.
-#### Limiting Encounters:
-#### cooldown
-**Format:** cooldown:INTEGER or cooldown:[INTEGER,INTEGER]  
-The encounter will not be considered until the specified amount of actions have passed *after it ends*.  
-Accepts random range: Use [min,max] to set this value to a random integer between min and max (inclusive) before encounter activaton.
-#### recurrenceLimit
-**Format:** recurrenceLimit:INTEGER  
-Limits how many times the encounter can be set as current encounter.  
-Note: Gets set when encounter ends.
 
 
 ## encounterWordLists
