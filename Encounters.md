@@ -9,12 +9,12 @@ There can only be one current encounter at a time, and as long as it is defined 
 An encounter definition, or encounterDef for short, is a JSON object that defines the behaviour of an encounter. The encounterDB object contains the encounterDefs.  
 Encounter definitions can be added using World Info entries: The keys of such an entry must contain '!encounterDef', and the entry text must be a correct JSON object containing encounterDef keys.
 
-### Currently available encounterDef keys:
+## Currently available encounterDef keys:
 #### encounterID
 **Format:** encounterID:STRING  
 **This key *must* have a string value, otherwise things *will* break! This is the only hardcoded, absolutely neccessary key:value for encounterDefs.**  
 This is used to keep track of the current encounter and for occurrence counts, prerequisites, blockers, recurrence, cooldowns, chaining and branching.
-#### **Making Encounters current:**
+### **Making Encounters current:**
 #### chance
 **Format:** chance:INTEGER; INTEGER = 0-100  
 Percentage chance of this encounter being set current. Will be checked either if encounter has no triggers, or if triggers have been found in (text). Set chance:100 to make triggers always work. If chance is not set at all (by omitting it from the encounterDef), the encounter simply can not become current on its own and needs to be chained. **No chance = no chance to happen on its own!**
@@ -40,7 +40,7 @@ A list of blocking encounters and how often they must have occurred to block thi
 **Format:** activationDelay:INTEGER or activationDelay:[INTEGER,INTEGER]  
 Once the encounter is set as current encounter, it will take this number of actions before it is activated. That means none of its effects will occur before activationDelay is over.  
 Accepts random range: Use [min,max] to set this value to a random integer between min and max (inclusive) before encounter activaton.
-#### **Encounter Effects:**
+### **Encounter Effects:**
 #### textNotes
 **Format:** textNotes:ARRAY; ARRAY = \[STRING, STRING, ...\] OR ARRAY = \[\[STRING, INT\], \[STRING, INT\], ...\], INT = 0-100  
 A list of phrases or words. One phrase will be randomly chosen, if there are multiple. The chosen phrase will be added to the end of (text) once when the encounter activates. Phrases can contain {placeholders}, which will be filled with a random word/phrase from the [encounterWordLists] object (see below for {placeholder}/random word list info). For weighted lists, a function basically rolls a d100 and picks the first list item that fits. See shared.js, example encounterDef 'dance' for usage.
@@ -57,7 +57,7 @@ A list of WI entries to add. *All* entries in the list will be *added to WI* whe
 **Format:** displayStatNotes:ARRAY; ARRAY = \[[key, value, color], [key, value], ...\] or ARRAY = \[[[key, value, color], INT], [[key, value, color], INT], ...\]  
 A list of notes to put into the displayStats field in the top right corner. One is randomly chosen to either get added or updated. Allows weighted list. value and color allow {placeholders}.  
 **Note:** The : insert after the key can't be prevented currently.
-#### Encounter End Effects:
+### Encounter End Effects:
 #### countOccurrence
 **Format:** countOccurrence:BOOL  
 Determines if the occurrences of this encounter are persistently counted. Required for `prerequisite` and `blockers` detection.  
@@ -80,7 +80,7 @@ Accepts random range: Use [min,max] to set this value to a random integer betwee
 **Format:** recurrenceLimit:INTEGER  
 Limits how many times the encounter can be set as current encounter.  
 Note: Gets set when encounter ends.
-#### **Ending Encounters:**
+### **Ending Encounters:**
 #### endTriggers
 **Format:** endTriggers:ARRAY; ARRAY = \[STRING, STRING, ...\]  
 This is a list of words to check (text) for. If any of the words are found in (text), the encounter will end. List items are turned into regular expressions to check, and thus can utilize full JS regEx syntax. Note: Some regEx special characters, like \\b, might need to be double-escaped, like so: \\\\b  
@@ -89,7 +89,7 @@ Note: Encounters can also be ended by [branches], see below.
 **Format:** duration:INTEGER or duration:[INTEGER,INTEGER]  
 How many actions the encounter remains active. If duration is 0, the encounter will immediately end - this can be used to immediately make chained encounters current. ~~If duration is 1, the encounter will also end in the action it was activated, but chained encounters will not activate yet. (Not tested, but intended.)~~ If the encounter has *no duration* (by omitting it from the encounterDef), *it is endless* and needs to be ended by other means, like endTriggers.  
 Accepts random range: Use [min,max] to set this value to a random integer between min and max (inclusive) before encounter activaton.
-#### Branching:
+### Branching:
 #### branches
 **Format:** branches:ARRAY; ARRAY = \[{a branchDef}, {a branchDef}, ...\]  
 Allows dynamic stuff while the encounter is active.
