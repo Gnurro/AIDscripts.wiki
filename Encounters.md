@@ -69,6 +69,7 @@ World Event style memory insert. Added to persistent object *when encounter **en
 **memoryLocation:STRING** STRING = "top" or "bottom", whether the memoryText is added to the top or the bottom of memory. Defaults to top, like vanilla WEs are assumed to do.  
 **memoryLingerDuration:INTEGER** How many actions the memory will remain in the persistent object.  
 **memoryGreed:BOOL** **DO NOT EVEN ADD THIS IF YOU DON'T WANT TO BREAK THINGS!**  
+See [the example explanation](https://github.com/Gnurro/AIDscripts/wiki/Encounters-Examples-&-Explanations#world-event-emulation) for how to use.
 #### chained
 **Format:** chained:ARRAY; ARRAY = \[encounterID, encounterID, ...\] or ARRAY = \[\[encounterID, INTEGER\], \[encounterID, INTEGER\], ...\], INTEGER 0-100  
 A list of follow-up encounters. IDs in the list must match defined encounterDef. One follow-up encounter will be randomly chosen and set as the current encounter. Allows weighted list.
