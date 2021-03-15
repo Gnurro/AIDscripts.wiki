@@ -7,7 +7,7 @@ There can only be one current encounter at a time, and as long as it is defined 
 
 ## Encounter Definitions
 An encounter definition, or encounterDef for short, is a JSON object that defines the behaviour of an encounter. The encounterDB object contains the encounterDefs.  
-Encounter definitions can be added using World Info entries: The keys of such an entry must contain '!encounterDef', and the entry text must be a correct JSON object containing encounterDef keys.
+Encounter definitions can be added using World Info entries: The keys of such an entry must contain ~~'!encounterDef'~~ '#encounterDef', and the entry text must be a correct JSON object containing encounterDef keys.
 
 ## Currently available encounterDef keys:
 #### encounterID
