@@ -77,7 +77,7 @@ A list of follow-up encounters. IDs in the list must match defined encounterDef.
 **Format:** cooldown:INTEGER or cooldown:[INTEGER,INTEGER]  
 The encounter will not be considered until the specified amount of actions have passed *after it ends*.  
 Accepts random range: Use [min,max] to set this value to a random integer between min and max (inclusive) before encounter activaton.
-#### recurrenceLimit
+#### recurrenceLimit (will be phased out in favor of countOccurrence + blockers)
 **Format:** recurrenceLimit:INTEGER  
 Limits how many times the encounter can be set as current encounter.  
 Note: Gets set when encounter ends.
